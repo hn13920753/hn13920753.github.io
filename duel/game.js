@@ -279,7 +279,7 @@ const btn=(id,f)=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.
 for(const i of['fire','view'])btn(i,()=>{holding=true;fire()});
 for(const v of['pointerup','pointercancel','blur'])addEventListener(v,()=>holding=false);
 btn('rl',reload);btn('zm',()=>setZoom(zoom>1?1:W[wi].z));
-btn('ws',e=>{const i=e.target.dataset.w;if(i==null)return;wi=+i;relEnd=0;swapT=now();clearTimeout(relT);Arms.set(wi,swapT);mech('rack');nextShot=now()+340;if(zoom>1)setZoom(W[wi].z);weapons();if(!ammo[wi])reload();ammoUi()});
+btn('ws',e=>{const i=e.target.dataset.w;if(i==null||+i===wi)return;wi=+i;relEnd=0;swapT=now();clearTimeout(relT);Arms.set(wi,swapT);mech('rack');nextShot=now()+340;if(zoom>1)setZoom(W[wi].z);weapons();if(!ammo[wi])reload();ammoUi()});
 $('quit').onclick=()=>{if(practice||$('quit').ask){$('quit').ask=0;exit();$('quit').textContent='離開'}else{$('quit').ask=1;$('quit').textContent='再按一次離開';setTimeout(()=>{$('quit').ask=0;$('quit').textContent='離開'},2500)}};
 addEventListener('contextmenu',e=>e.preventDefault());addEventListener('gesturestart',e=>e.preventDefault());
 
