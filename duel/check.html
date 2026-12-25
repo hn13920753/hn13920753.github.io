@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>鏡頭對決 連線檢查</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;padding:28px 20px;font:500 17px/1.6 "PingFang TC","Noto Sans TC",sans-serif;background:#1746e0;color:#fff}main{max-width:520px;margin:auto}h1{font-size:34px;margin:0 0 12px}li{padding:10px 0;border-top:1px solid #ffffff55}ul{list-style:none;padding:0}a{color:#ffd60a}</style></head><body><main><h1>連線檢查</h1><p>玩不起來時，把這頁的結果截圖給我。只要有一台對戰伺服器正常就能玩。</p><ul id="l"></ul><p><a href="./">回遊戲</a></p></main>
+<script src="libs/mqtt.min.js"></script><script>
+{const add=t=>{const e=document.createElement('li');e.textContent=t+'：檢查中';document.getElementById('l').append(e);return v=>e.textContent=t+'：'+v};
+[['伺服器 1','wss://broker.emqx.io:8084/mqtt'],['伺服器 2','wss://broker.hivemq.com:8884/mqtt'],['伺服器 3','wss://test.mosquitto.org:8081/mqtt']].forEach(([n,u])=>{const s=add(n),t0=performance.now(),k='lensduel-v1/check/'+Math.random().toString(36).slice(2);let ok=0;const c=mqtt.connect(u,{connectTimeout:9000,reconnectPeriod:0,clientId:'ld'+Math.random().toString(36).slice(2)});let t1;
+c.on('connect',()=>c.subscribe(k,()=>{t1=performance.now();c.publish(k,'hi')}));c.on('message',()=>{ok=1;s('正常，來回 '+Math.round(performance.now()-t1)+' 毫秒');c.end()});c.on('error',()=>{});setTimeout(()=>{if(!ok){s('連不上');c.end(true)}},11000)});
+add('相機')(navigator.mediaDevices?.getUserMedia?'可使用':'這個瀏覽器不支援');add('動作感應')(window.DeviceMotionEvent?'可使用':'不支援，改用畫面估算');add('3D 顯示')(document.createElement('canvas').getContext('webgl2')?'可使用':'不支援')}
+</script></body></html>
