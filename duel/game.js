@@ -148,7 +148,7 @@ async function connect(c){
   r.onConnection(status,()=>status(false));
   return{hb:4000,ttl:1e9,send:s=>r.presence({s}).catch(()=>{}),close:()=>r.leave().catch(()=>{})}}
  if(!window.mqtt)await script('libs/mqtt.min.js');
- const urls=window.DUEL_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],base='lensduel-v1/'+c+'/',up=new Set(),last={};let q=0;
+ const urls=window.DUEL_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io/mqtt','wss://test.mosquitto.org:8081/mqtt'],base='lensduel-v1/'+c+'/',up=new Set(),last={};let q=0;
  const cs=urls.map(u=>{const m=mqtt.connect(u,{clientId:myId+rnd(6),keepalive:15,reconnectPeriod:2000,connectTimeout:9000,clean:true,will:{topic:base+myId,payload:'x',qos:0}});
   m.on('connect',()=>{up.add(m);m.subscribe(base+'+');status(true);pub()});m.on('close',()=>{up.delete(m);status(up.size>0)});m.on('error',()=>{});
   m.on('message',(t,b)=>{const id=t.slice(base.length);if(id===myId)return;const tx=b.toString();
